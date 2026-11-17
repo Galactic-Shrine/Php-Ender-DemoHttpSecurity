@@ -1,0 +1,86 @@
+{
+    "schema": 1,
+    "parameters": {
+        "framework": {
+            "name": "Ender HTTP security",
+            "locale": "fr",
+            "locales": [
+                "fr",
+                "en"
+            ],
+            "middlewares": [
+                "GalacticShrine\\Ender\\Bridge\\HttpSession\\SessionMiddleware",
+                "GalacticShrine\\Ender\\Bridge\\HttpSecurity\\CsrfMiddleware"
+            ]
+        }
+    },
+    "modules": [],
+    "services": {
+        "GalacticShrine\\Ender\\Csrf\\CsrfTokenManager": {
+            "class": "GalacticShrine\\Ender\\Csrf\\CsrfTokenManager",
+            "arguments": []
+        },
+        "GalacticShrine\\Ender\\Session\\Storage\\FileSessionStorage": {
+            "class": "GalacticShrine\\Ender\\Session\\Storage\\FileSessionStorage",
+            "arguments": [
+                "%project_dir%/var/storage/sessions"
+            ]
+        },
+        "GalacticShrine\\Ender\\Session\\SessionManager": {
+            "class": "GalacticShrine\\Ender\\Session\\SessionManager",
+            "arguments": [
+                {
+                    "service": "GalacticShrine\\Ender\\Session\\Storage\\FileSessionStorage"
+                }
+            ]
+        },
+        "GalacticShrine\\Ender\\Bridge\\HttpSession\\SessionMiddleware": {
+            "class": "GalacticShrine\\Ender\\Bridge\\HttpSession\\SessionMiddleware",
+            "arguments": [
+                {
+                    "service": "GalacticShrine\\Ender\\Session\\SessionManager"
+                }
+            ]
+        },
+        "GalacticShrine\\Ender\\Bridge\\HttpSecurity\\CsrfMiddleware": {
+            "class": "GalacticShrine\\Ender\\Bridge\\HttpSecurity\\CsrfMiddleware",
+            "arguments": [
+                {
+                    "service": "GalacticShrine\\Ender\\Csrf\\CsrfTokenManager"
+                }
+            ]
+        },
+        "App\\Controller\\ProfileController": {
+            "class": "App\\Controller\\ProfileController",
+            "arguments": [
+                {
+                    "service": "GalacticShrine\\Ender\\Csrf\\CsrfTokenManager"
+                }
+            ]
+        }
+    },
+    "commands": [],
+    "routes": {
+        "profile_form": {
+            "path": "/profile",
+            "methods": [
+                "GET"
+            ],
+            "controller": [
+                "App\\Controller\\ProfileController",
+                "Form"
+            ]
+        },
+        "profile_submit": {
+            "path": "/profile",
+            "methods": [
+                "POST"
+            ],
+            "controller": [
+                "App\\Controller\\ProfileController",
+                "Submit"
+            ]
+        }
+    },
+    "environments": []
+}
